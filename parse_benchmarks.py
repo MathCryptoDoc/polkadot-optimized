@@ -121,11 +121,11 @@ def parse():
         # https://doc.rust-lang.org/rustc/codegen-options/index.html#lto
         # If -C lto is not specified, then the compiler will attempt to perform "thin local LTO"
         # which performs "thin" LTO on the local crate only across its codegen units.
-        # MODIFIED: Updated comment - official binaries from polkadot-sdk releases
-        # use similar settings (production profile with lto=true, codegen-units=1)
-        build_info['official'] = { "toolchain": "nightly", "arch": "none", "codegen-units": 16,
-                                    "lto": "thin local", "opt-level": 3 }
-        build_info['docker'] = build_info['official']
+        # Official binaries from polkadot-sdk releases use the production profile
+        # Default production profile: lto=true, codegen-units=1, opt-level=3
+        # We use approximate values here for comparison purposes
+        build_info['official'] = { "toolchain": "unknown", "arch": "unknown", "codegen-units": 1,
+                                    "lto": "true", "opt-level": 3 }
 
         # read the benchmarks
         all_data = []

@@ -50,13 +50,15 @@ def perform_benchmark(binary, NB_RUNS, nb_build, processed_dir):
             text_file.write("CPU utilization at end: {}\n".format(pct_after))
 
     # Extrinsic benchmark (added in v0.9.27)
+    # NOTE: Changed from '--chain polkadot-dev' to '--dev' for polkadot-sdk compatibility
+    # The polkadot-dev chain was removed when native runtime was removed from the node
     # Number of extrinsic runs is 1/5 of machine benchmark runs
     extrinsic_runs = max(4, NB_RUNS // 5)
     for i in range(extrinsic_runs):
         print("Performing extrinsic benchmark run {} for polkadot build {}".format(i, nb_build))
 
         pct_before = psutil.cpu_percent(interval=2)
-        bench = subprocess.run([binary, 'benchmark', 'extrinsic', '--pallet', 'system', '--extrinsic', 'remark', '--chain', 'polkadot-dev'],
+        bench = subprocess.run([binary, 'benchmark', 'extrinsic', '--pallet', 'system', '--extrinsic', 'remark', '--dev'],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         out = bench.stdout.decode("utf-8")
         pct_after = psutil.cpu_percent(interval=2)

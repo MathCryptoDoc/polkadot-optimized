@@ -35,11 +35,15 @@ def convert_to_MiB(score_string):
     # MODIFIED: Use raw string for regex pattern
     raw_nb = float(re.findall(r"[+-]?\d+\.\d+", score_string)[0])
     if 'KiB/s' in score_string:
-        nb = raw_nb/1000
-    if 'MiB/s' in score_string:
+        nb = raw_nb / 1000
+    elif 'MiB/s' in score_string:
         nb = raw_nb
-    if 'GiB/s' in score_string:
-        nb = raw_nb*1000
+    elif 'GiB/s' in score_string:
+        nb = raw_nb * 1000
+    else:
+        # Fallback: assume MiB/s if unit not recognized
+        print("WARNING: Unrecognized unit in score string: {}".format(score_string))
+        nb = raw_nb
     return nb
 
 def get_cpu_pct(bench):

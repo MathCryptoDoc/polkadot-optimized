@@ -34,14 +34,15 @@ from pathlib import Path
 def convert_to_MiB(score_string):
     # MODIFIED: Use raw string for regex pattern
     raw_nb = float(re.findall(r"[+-]?\d+\.\d+", score_string)[0])
-    if 'KiB/s' in score_string:
+    # Handle both old format (KiB/s, MiB/s, GiB/s) and new format (KiBs, MiBs, GiBs)
+    if 'KiB' in score_string:
         nb = raw_nb / 1000
-    elif 'MiB/s' in score_string:
+    elif 'MiB' in score_string:
         nb = raw_nb
-    elif 'GiB/s' in score_string:
+    elif 'GiB' in score_string:
         nb = raw_nb * 1000
     else:
-        # Fallback: assume MiB/s if unit not recognized
+        # Fallback: assume MiB if unit not recognized
         print("WARNING: Unrecognized unit in score string: {}".format(score_string))
         nb = raw_nb
     return nb

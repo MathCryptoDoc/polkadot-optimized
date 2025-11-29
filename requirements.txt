@@ -8,7 +8,7 @@
 # sudo apt install jupyter-notebook
 # sudo apt install python3-matplotlib 
 # sudo apt install python3-numpy 
-# pip install paretoset pyarrow
+# pip3 install --user --break-system-packages paretoset pyarrow
 
 # Python dependencies for polkadot-optimized build and benchmark suite
 #
